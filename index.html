@@ -3,355 +3,158 @@
 <html>
 
 <head>
+    <link rel="manifest" href="/Game-recommendations/manifest.json">
     <title>Game Recommendations</title>
      <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
 </head>
-<body>
-    <div class="title">
-    <h1>Welcome to Game-recommendations! </h1>
-    </div>
-</body>
-<script>
-    function searchGame() {
-    const search = document.getElementById("gameSearch").value.toLowerCase().trim();
-
-    const games = {
-        "stray": "stray",
-        "the last of us": "tlou",
-        "the last of us 1": "tlou",
-        "the last of us part 1": "tlou",
-        "tlou 1": "tlou",
-        "tlou part 1": "tlou",
-         "tlou": "tlou",
-        "tlou2": "tlou2",
-        "the last of us 2": "tlou2",
-        "the last of us part 2": "tlou2", 
-        "the last of us part 2 remastered": "tlou2",
-        "red dead redemption 2": "rdr2",
-        "rdr2": "rdr2",
-        "stardew valley": "Stardew-valley",
-        "terraria": "Terraria",
-        "hm1": "hm",
-        "hotline miami 1": "hm",
-        "hotline miami part 1": "hm",
-          "hm2": "hm2",
-        "hotline miami 2": "hm2",
-        "hotline miami part 2": "hm2",
-        "hotline miami part 2: Wrong number": "hm2",
-        "grand theft auto 5": "GTA5",
-        "gta5": "GTA5",
-        "gta": "GTA5",
-        "grand theft auto": "GTA5",
-        "cp2077": "cp2077",
-        "Cyberpunk2077": "cp2077",
-        "Cyberpunk 2077": "cp2077",
-        "alan wake 2": "alw2",
-        "aw2": "alw2",
-        "alw2": "alw2",
-        "minecraft": "Minecraft",
-        "mc": "Minecraft"
-    };
-
-    const gameId = games[search];
-
-    if (gameId) {
-        document.getElementById(gameId).scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
-        } else {
-        alert("Seems like the game isn't here, try searching for something else.");
-    }
+<script> function ShowMessage() {
+    alert("A game or feature isn't here? Email me to request it (look at the console)");
+    } 
+    console.log("bluecactus84@duck.com")
+    </script>
+    <script>
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/Game-recommendations/service-worker.js")
+        .then(() => console.log("Service Worker registered!"))
+        .catch(error => console.error("Service Worker failed:", error));
 }
 </script>
-<script>
- document.addEventListener("DOMContentLoaded", () => {
-    const stars = document.querySelectorAll(".favorite");
-
-    stars.forEach(star => {
-        const game = star.dataset.game;
-
-        if (localStorage.getItem(game) === "true") {
-            star.classList.add("active");
-            star.textContent = "★";
-        }
-
-        star.addEventListener("click", () => {
-            const active = star.classList.toggle("active");
-
-            star.textContent = active ? "★" : "☆";
-
-            localStorage.setItem(game, active);
-        });
-    });
-});
-
-</script>
 <body>
-  <form onsubmit="searchGame(); return false;"><input type="text" id="gameSearch" placeholder="Search for any game..."> 
-    <div class="games section">
-        <div id="stray">
-    <h1>
-    Stray
-   <button type="button" class="favorite" data-game="stray">☆</button>
-    </h1>
+    <div class="message">
+    <button onclick="ShowMessage()">Request</button>
     </div>
-    <img src="stray.jpg" width="500">
-    <h2>Genre: Adventure</h2>
-    <h2>Developer: BlueTwelve Studio</h2>
-    <h2>Publisher: Annapurna Interactive</h2>
-    <h2>About: A game where you unwillingly fall inside a futuristic city. 
-        You explore and make your way through the slums and then midtown
-        trying to escape and free everybody with your robot companion, b-12.
-        Stray has realistic graphics and a great gameplay. Despite that the developers 
-        made sure to optimize it beautifully so that players with older systems
-         can experience the game at a high and consistent frame rate too.
-         The game is 30 dollars / euros on <a href="https://store.steampowered.com/app/1332010/Stray/"target="_blank">steam</a> </h2>
+    <div class="center">
+    <h1>What are we playing today?</h1>
+    <div class="browse-button">
+    <a href="home.html">Browse...</a>
     </div>
-    <div class="games section">
-     <div id="Stardew-valley">
-    <h1>Stardew Valley
-       <button type="button" class="favorite" data-game="Stardew-valley">☆</button> 
-    </h1>
     </div>
-    <img src="stardew valley.jpg" width="500">
-    <h2>Genre: Simulator</h2>
-    <h2>Developer: Eric Barone</h2>
-    <h2>Publisher: Chucklefish originally, then Eric Barone</h2>
-    <h2>About: A relaxing game in which you farm and build stuff. Stardew Valley is a game 
-        where you spend your time farming, building stuff, exploring and having fun overall!
-        It also has caves where you can go mine. It has much content and it is a 2d indie game 
-        made by 1 single person. If you want to support him, go and buy it on steam <a href="https://store.steampowered.com/app/413150/Stardew_Valley/"target="_blank">here</a>.
-    </h2>
-    </div>
-    <div class="games section">
-    <div id="Terraria">
-    <h1>Terraria
-         <button type="button" class="favorite" data-game="Terraria">☆</button> 
-    </h1>
-    </div>
-    <img src="terraria.jpg" width="500">
-    <h2>Genre: 2D sandbox</h2>
-    <h2>Developer/Publisher: Re-Logic</h2>
-    <h2>About: Terraria is a 2d game with tons of exploration and content. It is a sandbox game meaning
-         its a world that you can do anything in. It is like minecraft but 2d and not blocky.
-         It has a ton of structures, epic boss fights and tons of exploration. As well as great
-        weapons and progression. It is also an indie game so if you want to support the developers,
-        consider getting it on <a href="https://store.steampowered.com/app/105600/Terraria/"target="_blank">steam</a>.
-    </h2> 
-    </div>
-    <div class="games section">
-    <div id="rdr2"> 
-    <h1>Red Dead Redemption 2
-        <button type="button" class="favorite" data-game="rdr2">☆</button> 
-    </h1>
-    </div>
-    <img src="rdr.png" width="500">
-    <h2>Genre: Open world action</h2>
-    <h2>Publisher/Developer: Rockstar Games</h2>
-    <h2>Gameplay: Combat, Exploration, Riding your horse, survival</h2>
-    <h2>About: You are playing as Arthur Morgan, riding your horse in the southwest. You watch your gang slowly fall
-        apart and the place that you came to live in outside of civilization and finally find
-        peace, slowly die out. While in the past you were a deadly criminal who killed
-        without hesitation, you try to change. You start doing good for people who in the past you had
-        been bad to. And you also stop committing crimes. Red dead Redemption 2 has great, realistic graphics.
-        It is though extremely optimized and can run greatly on slower or older systems. You can buy it 
-        <a href="https://store.steampowered.com/app/1174180/Red_Dead_Redemption_2/"target="_blank"> here</a> for 60 dollars (or whatever currency obviously).
-    </h2>
-    </div>
-    <div class="games section">
-    <div id="tlou">
-    <h1>The Last Of Us Part I
-        <button type="button" class="favorite" data-game="tlou">☆</button> 
-    </h1>
-    </div>
-    <img src="tlou 1.jpg" width="500">
-    <h2>Genre: Story/ action game</h2>
-    <h2>Publisher: Sony</h2>
-    <h2>Developer: Naughty Dog</h2>
-    <h2>Gameplay: You shoot, survive, kill infected and real humans</h2>
-    <h2>About:A fungus called Cordyceps has broken out and left humanitty in pieces. You play as Joel in a world full of zombie-like creatures. You survive through getting ammo 
-        from infected or humans you stumble across. The game is about emotions, survival And
-        the character's relationship with each other. The game is 60 euros / dollars on <a href="https://store.steampowered.com/app/1888930/The_Last_of_Us_Part_I/"target="_blank">steam</a>
-        but frequently goes on sale.
-    </h2>
-    </div>
-    <div class="games section">
-    <div id="tlou2">
-    <h1>The Last Of Us Part II Remastered
-        <button type="button" class="favorite" data-game="tlou2">☆</button> 
-    </h1>
-    </div>
-    <img src="tlou 2.jpg" width="500">
-    <h2>Genre: Story/ action game</h2>
-    <h2>Publisher: Sony</h2>
-    <h2>Developer: Naughty dog</h2>
-    <h2>Gameplay: you shoot, survive, kill infected and real humans</h2>
-    <h2>About: The Last Of Us II is a direct sequel to part 1, so I really recommend playing part I first.
-        it is set a few years after part 1 and is driven by Ellie's anger and revenge. It explores what anger does to people 
-        and how far it can change them. The game is 50 euros / dollars on <a href="https://store.steampowered.com/app/2531310/The_Last_of_Us_Part_II_Remastered/"target="_blank">Steam</a>. But also gets discounted often </h2>
-    </div>
-    <div class="games section">
-    <div id="hm">
-    <h1>Hotline Miami
-        <button type="button" class="favorite" data-game="hm">☆</button> 
-    </h1>
-    </div>
-    <img src="hm.jpg" width='500'>
-    </a>
-    <h2>Genre: Action, Arcade </h2>
-    <h2>Developer: Dennaton Games </h2>
-    <h2>Publisher: Developer Digital </h2>
-    <h2>About: Hotline Miami is a fast paced arcade-type game set in the Miami 1980s. You wear a mask and shoot and kill 
-        people. Hotline miami has an incredible story and many useful lessons even if it looks like quite the opposite. 
-        It is really fast paced and you die in one hit, but you respawn immediately so its about learning the level.
-        It is also partly known for its great soundtracks and its really violent, so not for everyone. The gameis  10 euros / dollars on <a href="https://store.steampowered.com/app/219150/Hotline_Miami/"target="_blank">steam</a></h2></div>
-    <div class="games section">
-        <div id="hm2">
-        <h1>Hotline Mami 2: Wrong Number
-            <button type="button" class="favorite" data-game="hm2">☆</button> 
-        </h1>
-        </div>
-        <img src="Hm2.png" width='500'>
-         <h2>Genre: Action, Arcade </h2>
-         <h2>Developer: Dennaton Games </h2>
-         <h2>Publisher: Developer Digital </h2>  
-         <h2>About: Hotline Miami 2: Wrong Number is a direct sequel to Hotline Miami, and even though it has better gameplay, I really recommend playing part 1 first. The game is a top-down action game and it is really fast-paced.
-            It is really violent, so it is not recommended for everybody. Hotline Miami 2 has a great story but also, real life lessons which are really important and helpful.
-            It shows the player about how violence just results in more violence, and many more. Hotline Miami 2: Wrong Number is 15 dollars / euros on <a href="https://store.steampowered.com/app/274170/Hotline_Miami_2_Wrong_Number/"target="_blank">steam</a>.</h2>
-    </div>    
-            <div class="games section">
-        <div id="GTA5">
-        <h1>Grand Theft Auto 5
-            <button type="button" class="favorite" data-game="GTA5">☆</button> 
-        </h1>    
-        </div>
-        <img src="GTA5.jpg" width="500">
-        <h2>Genre: Action, Open world</h2>
-        <h2>Developer: Rockstar North</h2>
-        <h2>Publisher: Rockstar Games</h2>
-        <h2>About: Grand Theft Auto 5 is a huge, open world game set in the fictional city of Los Santos. It explores the consequences
-            of when a you street hustler, a rich criminal and a Maniac meet and commit crimes together. The game has 3 main protagonists,
-            Frankil, Michael and Trevor. At the start of the game though, there is another character called Brad. GTA 5 has a great and long story,
-            as well as much exploration and traveling around the map. You can kill NPCs and get 5 star wanted, or do anything else you want and it has no concequences.
-            I really recommend playing Grand Theft Auto 5 and it is 30 dollars / euros on <a href="https://store.steampowered.com/app/3240220/Grand_Theft_Auto_V_Enhanced/"target="_blank">steam</a>
-        </h2>
-        </div>
-        <div class="games section">
-        <div id="cp2077">
-        <h1>
-            Cyberpunk 2077
-            <button type="button" class="favorite" data-game="cp2077">☆</button> 
-        </h1>
-        </div>
-        <img src="cp2077.png" width="500">
-        <h2>Genre: Action RPG, open world</h2>
-        <h2>Developer: CD Project Red</h2>
-        <h2>Publisher: CD Projekt</h2>
-        <h2>About: Cyberpunk 2077 is an open world RPG set in a futuristic city called night city. You are V, trying to survive in a world full of corporations, Technology
-            and crime. After a heist goes wrong, V finds himself sharing their mind with a rockstar, named Johnny Silverhand.You can drive around in the very realistic city, customize your character, complete missions and make desicions that influence the story
-            in different ways. The game is 60 euros / dollars on <a href="https://store.steampowered.com/app/1091500/Cyberpunk_2077/"target="_blank">steam</a>
-        </h2>
-        </div>
-        <div class="games section">
-        <div id="alw2">
-        <h1>
-            Alan Wake 2
-             <button type="button" class="favorite" data-game="ALW2">☆</button> 
-        </h1>
-        </div>
-        <img src='ALW2.jpg' width='500'>
-        <h2>Genre: Survival horror, action</h2>
-        <h2>Developer: Remedy Entertainment</h2>
-        <h2>Publisher: Epic Games Publishing</h2>
-        <h2>About: Alan Wake 2 is a horror game that shows FBI agent Saga Anderon as she invastigates a series of mysterious murders in a small town called Bright Falls. 
-            While she investigates, a writer called Alan Wake is trapped inside a dark, supernatural place called the dark place, desperately trying to escape.The two character's stories 
-            gradually become connected as reality and fiction begin to blur together. Players switch prespectives, solve puzzles, eplore unssettling environments and fight supernatural creatures.
-            graphics are great and everything extremely detailed, which means you will need a good system to run it. Alan Wake 2 is an Epic Games exclusive, so you can get it only on the Epic Games store <a href="https://store.epicgames.com/p/alan-wake-2"target="_blank">here</a>.</h2>
-        </div>
-        <div class="games section">    
-            <div id="Minecraft">
-        <h1>Minecraft (Best game Ever!!!)
-            <button type="button" class="favorite" data-game="Minecraft">☆</button>
-        </h1>
-        </div>
-        <a href="Minecraft.html">
-        <img src="minecraft.jpg" width="500">
-        </a>
-        <h2>Genre: Sandbox, adventure</h2>
-        <h2>Developer: Mojang Studios</h2>
-        <h2>Publisher: Microsoft</h2>
-        <h2>About: Minecrarft is a relaxing sand box game in which you explore, build, fight and many more. Minecraft has great boss fights, great lore and tons of freedom to do anythng you want.
-            Whether you like fighting, exploring, building, progressing or mining, minecraft is the game for you. Your  goal is to gather resources and make your way through the 3 dimension, over world, never and the end.
-            At the last dimension the End, you fight against the ender dragon and then jump through the portal in the center of the island to finish the game. Minecraft has 3 editions, java, bedrock and pocket edition, and depending on which  platform
-            you are in, I recommend playing Java edition. But you can purchase both versions at <a href="https://www.minecraft.net/en-us/store/minecraft-deluxe-collection-pc?tabs=%7B%22details%22%3A0%7D"target="_blank">the official Minecraft store.</a>
-        </h2>
-        </div>
-    <h3>also another cool website worth visiting <a href="https://kakatik.github.io/List-of-Websites/index.html"target="_blank">here</h3>
-    <style>
-        body {
+    
+  <a href="favorites.html"class="favorites">Favorites</a>
+</body>
+<style>
+     a {
+        color: #87CEEB;
+        }
+          body {
             max-width: 1080px;
             padding: 20px;
             background-color: #293541;
             color: white;
         } 
-        .favorite {
-            background: none;
-            border: none;
-            color: white;
-            font-size: 25px;
-            cursor: pointer;
-        }
-        .favorite.active {
-            color: #FFD700;
-        }
-        .games {
-            background-color: #293541;
-            padding: 25px;
-            border-radius: 15;
-            margin: 30px 0;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-        }
         img {
             border-radius: 12px;
             border: 1px solid #87CEEB;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
         }
-        a {
-            color: #87CEEB;
-        }
-        body {
-    font-family: roboto;
-        }
-#gameSearch::placeholder {
-    color: #93A3B8;
-}
-#gameSearch:focus {
-    border-color: #ffffff;
+    body {
+        margin: 0;
+        height: 100vh;
+    }
+    .center {
+       position: absolute;
+       top: 40%;
+       left: 70%;
+       transform: translate(-50%, -50%);
+       white-space: nowrap;
+    }
+    .center h1 {
+    font-size: 60px;
+    }
+    .browse-button a {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 24px;
+    background-color: #1d262e;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 25px;
+    height: 31px;
 }
 
-#gameSearch {
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-    width: 350px;
-    padding: 15px;
-    font-size: 16px;
-    background-color:#293541;
-    color: white;
-    border: 1px solid #87CEEB;
-    border-radius: 8px;
-     outline: none;
+.browse-button  a:hover {
+    background-color: #26323b;
 }
-#gameSearch:focus {
-    border-color: #ffffff;
+.browse-button{
+ position: absolute;
+       top: 110%;
+       left: 75%;
+       transform: translate(-50%, -50%);   
+       font-size: 50px;
 }
-.title {
-    text-align: center;
+
+body {
+    background-color: #080C12;
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
 }
-img {
-    background-color: #293541;
+body::before {
+    content: "";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+
+    background: #1677ff;
+    filter: blur(180px); 
+    opacity: 0.2;
+
+    pointer-events: none;
+    z-index: -1;
 }
-    </style>
+.message button {
+ background-color:#1d262e;
+ color: white;
+ padding: 12px 40px;
+ border: none;
+ border-radius: 8px; 
+ font-size: 19px !important;
+ width: 155px;
+ cursor: pointer;
+ height: 57px;
+
+   
+
+ position: absolute;
+       top: 53%;
+       left: 67%;
+       transform: translate(-50%, -50%);   
+}
+.message button:hover {
+    background-color: #26323b;
+}
+.favorites  {
+ display: flex;
+ background-color:#1d262e;
+ color: white;
+ padding: 12px 40px;
+ border: none;
+ border-radius: 8px; 
+ font-size: 25px !important;
+ width: 80px;
+ cursor: pointer;
+ height: 35px;
+ text-decoration: none;
+ text-align: center;
+ justify-content: center;
+ align-items: center;
+}
+.favorites:hover {
+    background-color: #26323b;
+}
+.favorites {
+    position: absolute;
+    top: 49.5%;
+    left: 40%;
+
+}
+</style>

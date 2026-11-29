@@ -1,0 +1,10 @@
+    {
+  "name": "Game Recommendations",
+  "short_name": "Games",
+  "description": "Discover and browse games.",
+  "start_url": "/Game-recommendations/",
+  "scope": "/Game-recommendations/",
+  "display": "standalone",
+  "background_color": "#222D38",
+  "theme_color": "#222D38"
+}
