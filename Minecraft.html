@@ -8,12 +8,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 </head>
+ <script>
+  document.addEventListener('click', function(event) {
+    const menu = document.getElementById('side-menu');
+    const btn = document.querySelector('.menu-btn');
+
+    if (menu.classList.contains('open') && !menu.contains(event.target) && !btn.contains(event.target)) {
+      menu.classList.remove('open');
+      btn.classList.remove('open');
+    }
+  });
+</script>
 <body>
-    <div class="home-button">
-    <a href="home.html#Minecraft">
-    <button type="button">Go home</button>
-    </a>
-    </div>
+    <button class="menu-btn" onclick="document.getElementById('side-menu').classList.toggle('open');this.classList.toggle('open')">☰</button>
+<nav id="side-menu" class="side-menu">
+  <a href="index.html">Home</a>
+  <a href="home.html">Browse</a>
+  <a href="favorites.html">Favorites</a>
+</nav>
     <div class="technoblade">
     <h1>OOPS... i think you just stumbled upon a legend.</h1>
        <img src="technoblade.jpg" width="700">
@@ -58,16 +70,49 @@ minmax(340px, 1fr));
   margin: 40px auto;
   padding: 0 20px;
 }
-.home-button button{
-    background-color: #303D49;
-    border: #303D49;
-    border-radius: 5px;
-} 
 a:hover {
-     color: #7DD3FC;
+    color: #7DD3FC;
     text-decoration: none;
 }
-.home-button button:hover {
+.menu-btn {
+    position: absolute;
+    top: 2px;
+    left: 20px;
+    font-size: 28px;
+    background: none;
+    border: none;
+    color: white;
     cursor: pointer;
-}
+    z-index: 1001;
+  }
+
+  .side-menu {
+    position: fixed;
+    top: 0;
+    left: -260px;
+    width: 220px;
+    height: 100%;
+    background-color: #293541;
+    padding: 75px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: left 0.25s ease;
+    z-index: 1000;
+    }
+
+   .side-menu.open { left: 0; }
+
+  .side-menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+  }
+  .menu-btn.open{
+    position: fixed
+  }
+  .menu-btn:hover {
+    background-color: #303D49;
+    cursor: pointer;
+  }
 </style>
